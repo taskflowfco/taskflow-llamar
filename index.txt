@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Llamar · Taskflow</title>
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f5f7fa;color:#1f2933}
+  main{text-align:center;padding:24px}
+  a.btn{display:inline-block;margin-top:16px;padding:16px 32px;border-radius:12px;background:#1a73e8;color:#fff;font-size:20px;text-decoration:none}
+  p{font-size:18px}
+</style>
+</head>
+<body>
+<main>
+  <p id="msg">Abriendo el marcador…</p>
+  <a id="btn" class="btn" href="#" hidden>Llamar</a>
+</main>
+<script>
+  (function () {
+    // Solo acepta un número: un "+" opcional al inicio y entre 8 y 15 dígitos. No guarda nada.
+    var raw = new URLSearchParams(location.search).get("n") || "";
+    var num = raw.replace(/[\s()\-.]/g, "");
+    var msg = document.getElementById("msg");
+    var btn = document.getElementById("btn");
+    if (!/^\+?\d{8,15}$/.test(num)) {
+      msg.textContent = "Número no válido.";
+      return;
+    }
+    var tel = "tel:" + num;
+    msg.textContent = "Llamar a " + num;
+    btn.href = tel;
+    btn.hidden = false;
+    location.replace(tel);
+  })();
+</script>
+</body>
+</html>

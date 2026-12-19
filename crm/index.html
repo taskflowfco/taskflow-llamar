@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Leads · Taskflow</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f5f7fb;color:#1c1a3a;font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  main{text-align:center;padding:32px 24px;max-width:420px}
+  img{width:220px;height:auto}
+  h1{font-size:22px;color:#1b3257;margin:24px 0 8px}
+  p{font-size:15px;line-height:1.5;color:#4a5565}
+  a.btn{display:inline-block;margin-top:12px;padding:14px 28px;border-radius:12px;background:#1b3257;color:#fff;font-size:17px;font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+  <img src="logo.png" alt="Taskflow">
+  <h1>Leads de Taskflow</h1>
+  <p id="msg">Entra con tu cuenta Google de Taskflow (tu correo @taskflow.cl).</p>
+  <a class="btn" id="btn" href="#" hidden>Entrar</a>
+</main>
+<script>
+  // Pega aquí la URL de la app web de Apps Script (termina en /exec). Esta página no guarda ni muestra datos.
+  var APP_URL = "";
+  (function () {
+    var btn = document.getElementById("btn"), msg = document.getElementById("msg");
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(APP_URL)) {
+      msg.textContent = "Falta configurar la dirección de la app. Avísale a Francisco.";
+      return;
+    }
+    btn.href = APP_URL; btn.hidden = false;
+  })();
+</script>
+</body>
+</html>
